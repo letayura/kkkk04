@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ГОТЕЛЬ ЄВРОПА | Офіційний сайт</title>
+    <style>
+        /* Базові стилі для всього сайту */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #fcfbf9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #ffffff;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #8c7853;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #555;
+            margin-left: 20px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #8c7853;
+        }
+
+        /* Головний банер (Hero Section) */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('hotel.jpg') no-repeat center center/cover;
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            max-width: 600px;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+        }
+
+        /* Кнопки */
+        .btn {
+            background-color: #8c7853;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background-color: #705f40;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid #8c7853;
+            color: #8c7853;
+            padding: 8px 20px;
+            font-size: 14px;
+            margin-top: 15px;
+            align-self: flex-start;
+        }
+
+        .btn-secondary:hover {
+            background-color: #8c7853;
+            color: white;
+        }
+
+        /* Основний контейнер для контенту */
+        .container {
+            max-width: 1100px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            color: #444;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: #8c7853;
+            margin: 10px auto 0 auto;
+        }
+
+        /* Картки номерів - СІТКА */
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+            align-items: start;
+        }
+
+        .room-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        /* КОНТЕЙНЕР ДЛЯ ФОТО */
+        .room-img-container {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* САМЕ ФОТО */
+        .room-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .room-info {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .room-info h3 {
+            margin-bottom: 12px;
+            color: #333;
+        }
+
+        .room-description {
+            font-size: 14px;
+            color: #666;
+            flex-grow: 1;
+        }
+
+        /* Секція бронювання та контактів */
+        .booking-section {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .contact-info {
+            margin-bottom: 30px;
+            font-size: 18px;
+        }
+
+        .contact-item {
+            margin: 12px 0;
+            color: #444;
+        }
+
+        .contact-item a {
+            color: #8c7853;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .contact-item a:hover {
+            color: #705f40;
+        }
+
+        .email-small {
+            font-size: 14px;
+            color: #777;
+            display: block;
+            margin-top: 4px;
+            font-weight: normal;
+        }
+
+        /* СТИЛІ ДЛЯ МОДАЛЬНИХ ВІКОН */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 30px;
+            font-weight: bold;
+            color: #333;
+            cursor: pointer;
+        }
+
+        .close-modal:hover {
+            color: #8c7853;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .gallery-item {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">ГОТЕЛЬ ЄВРОПА</div>
+        <nav>
+            <a href="#rooms">Номери</a>
+            <a href="#booking">Бронювання</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Ваш ідеальний відпочинок</h1>
+        <p>Відчуйте комфорт та затишок у самому серці міста</p>
+        <a href="#booking" class="btn">Зв'язатися з нами</a>
+    </section>
+
+    <div class="container">
+        <h2 id="rooms" class="section-title">Наші номери</h2>
+        
+        <div class="rooms-grid">
+            
+            <div class="room-card">
+                <div class="room-img-container">
+                    <img src="standart.jpg" alt="Стандарт" class="room-img">
+                </div>
+                <div class="room-info">
+                    <h3>Стандарт</h3>
+                    <p class="room-description">Затишний однокімнатний номер з усім необхідним для комфортного проживання.</p>
+                    <button class="btn btn-secondary" id="openStandardBtn">Переглянути фото</button>
+                </div>
+            </div>
+            
+            <div class="room-card">
+                <div class="room-img-container">
+                    <img src="luxe.jpg" alt="Люкс" class="room-img">
+                </div>
+                <div class="room-info">
+                    <h3>Люкс</h3>
+                    <p class="room-description">Просторий номер з панорамними вікнами, вітальнею зоною та преміум сервісом.</p>
+                    <button class="btn btn-secondary" id="openLuxeBtn">Переглянути фото</button>
+                </div>
+            </div>
+            
+        </div>
+
+        <section id="booking" class="booking-section">
+            <h2 class="section-title">Контакти та Бронювання</h2>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    📍 <strong>Адреса:</strong> м. Рахів, вул. Миру, 42
+                </div>
+                <div class="contact-item">
+                    📞 <strong>Для бронювання:</strong> 
+                    <a href="tel:+380930810018">+38 (093) 081 0018</a> або 
+                    <a href="tel:+380671181212">+38 (067) 118 1212</a>
+                    <span class="email-small">📩 <a href="mailto:hotel.europa.rakhiv@gmail.com" style="font-weight: normal; color: #777;">hotel.europa.rakhiv@gmail.com</a></span>
+                </div>
+            </div>
+
+            <a href="tel:+380930810018" class="btn">Зателефонувати зараз</a>
+        </section>
+    </div>
+
+    <div id="standardModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeStandardBtn">&times;</span>
+            <h3 style="margin-bottom: 10px; color: #444;">Фото номера «Стандарт»</h3>
+            <hr style="border: 0; height: 1px; background: #eee; margin-bottom: 20px;">
+            
+            <div class="gallery-grid">
+                <img src="standart.jpg" alt="Стандарт фото 1" class="gallery-item">
+                <img src="standart1.jpg" alt="Стандарт фото 2" class="gallery-item">
+                <img src="standart2.jpg" alt="Стандарт фото 3" class="gallery-item">
+                <img src="standart3.jpg" alt="Стандарт фото 4" class="gallery-item">
+                <img src="standart4.jpg" alt="Стандарт фото 5" class="gallery-item">
+            </div>
+        </div>
+    </div>
+
+    <div id="luxeModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeLuxeBtn">&times;</span>
+            <h3 style="margin-bottom: 10px; color: #444;">Фото номера «Люкс»</h3>
+            <hr style="border: 0; height: 1px; background: #eee; margin-bottom: 20px;">
+            
+            <div class="gallery-grid">
+                <img src="luxe.jpg" alt="Люкс фото 1" class="gallery-item">
+                <img src="luxe2.jpg" alt="Люкс фото 2" class="gallery-item">
+                <img src="luxe3.jpg" alt="Люкс фото 3" class="gallery-item">
+                <img src="luxe4.jpg" alt="Люкс фото 4" class="gallery-item">
+                <img src="luxe5.jpg" alt="Люкс фото 5" class="gallery-item">
+                <img src="luxe6.jpg" alt="Люкс фото 6" class="gallery-item">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const standardModal = document.getElementById('standardModal');
+        const openStandardBtn = document.getElementById('openStandardBtn');
+        const closeStandardBtn = document.getElementById('closeStandardBtn');
+
+        const luxeModal = document.getElementById('luxeModal');
+        const openLuxeBtn = document.getElementById('openLuxeBtn');
+        const closeLuxeBtn = document.getElementById('closeLuxeBtn');
+
+        openStandardBtn.addEventListener('click', () => standardModal.style.display = 'flex');
+        closeStandardBtn.addEventListener('click', () => standardModal.style.display = 'none');
+
+        openLuxeBtn.addEventListener('click', () => luxeModal.style.display = 'flex');
+        closeLuxeBtn.addEventListener('click', () => luxeModal.style.display = 'none');
+
+        window.addEventListener('click', (e) => {
+            if (e.target === standardModal) standardModal.style.display = 'none';
+            if (e.target === luxeModal) luxeModal.style.display = 'none';
+        });
+    </script>
+
+</body>
+</html>
